@@ -10,7 +10,7 @@
 <title>다이어트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#2f9e5b;--gd:#1f7a43;--gl:#e4f4ea;--gl2:#f1f9f4;--bg:#f3f7f4;--card:#fff;--tx:#1c2a21;--mut:#6b7d72;--line:#e1ebe4;--red:#e05656;--redl:#fdeeee;--blue:#3b82c4;--bluel:#e6f0fa;--gray:#9aa6a0;--grayl:#eceff0;--amber:#c98a12;--amberl:#fdf4e1;--r:16px;--sh:0 1px 2px rgba(20,60,35,.05),0 4px 14px rgba(20,60,35,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -154,12 +154,12 @@ label.f{display:block;font-size:12.5px;color:var(--mut);font-weight:500;margin-b
 .cd.s-none{background:#e9edeb;border-color:#d3dad6;color:#58635d}
 .cd.s-rest{background:#f1f6fc;border-color:#bcd5ef;color:#245e96}
 .cd .dn{position:relative;z-index:2;line-height:1.1;text-shadow:0 0 3px #fff,0 0 3px #fff}
-.stw{position:absolute;left:50%;top:57%;width:88%;max-width:80px;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
-.stamp{display:block;width:100%;height:100%;transform:rotate(var(--rot,-8deg));opacity:.9;mix-blend-mode:multiply;overflow:visible}
+.stw{position:absolute;left:50%;top:58%;width:86%;max-width:110px;aspect-ratio:100/46;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.stamp{display:block;width:100%;height:100%;transform:rotate(var(--rot,-12deg));opacity:.92;mix-blend-mode:multiply;overflow:visible}
 .stamp.pop{animation:stampIn .45s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes stampIn{0%{transform:scale(2.3) rotate(-28deg);opacity:0}55%{transform:scale(.9) rotate(var(--rot,-8deg));opacity:1}100%{transform:scale(1) rotate(var(--rot,-8deg));opacity:.9}}
-.evst{width:62px;height:62px;margin:-12px 0 -12px 0;flex:none}
-.lgst{display:inline-block;width:20px;height:20px;vertical-align:-6px;margin-right:3px}
+.evst{width:92px;height:43px;margin:-12px 2px -12px 0;flex:none}
+.lgst{display:inline-block;width:32px;height:15px;vertical-align:-3px;margin-right:4px}
 .cd .fb{z-index:3}
 .cd.s-empty{background:#fff;border-style:dashed;border-color:#cfd8d3;color:#9aa6a0}
 .cd.s-future,.cd.s-before{background:#fafbfa;color:#c3cbc6;border-color:#eef1ef}
@@ -258,12 +258,20 @@ label.f{display:block;font-size:12.5px;color:var(--mut);font-weight:500;margin-b
 </main>
 <div id="toast"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <filter id="inkF" x="-10%" y="-10%" width="120%" height="120%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="7" result="n"/>
-  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.35" result="m"/>
-  <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
-  <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="1" seed="2" result="w"/>
-  <feDisplacementMap in="c" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+ <filter id="inkS" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="3" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 0 0 0 11.3" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/>
+ </filter>
+ <filter id="inkF" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="3" seed="11" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 0 0 0 11.3" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/>
+ </filter>
+ <filter id="inkR" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="3" seed="23" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 0 0 0 11.3" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/>
  </filter></defs></svg>
 <input type="file" id="restoreFile" accept=".json,application/json" hidden>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -710,20 +718,14 @@ function evalCard(d){
 }
 
 /* ===== 달력 ===== */
-const STAMP={success:{c:'#2a8f52',t:'WELL DONE',m:'성공'},fail:{c:'#d23f3f',t:'TRY AGAIN',m:'실패'},rest:{c:'#3478bd',t:'TAKE A REST',m:'휴식'}};
+const STAMP={success:{c:'#25935a',m:'성공',f:'inkS'},fail:{c:'#de2b2b',m:'실패',f:'inkF'},rest:{c:'#2f74c0',m:'휴식',f:'inkR'}};
 function stampSVG(d,s,key,pop){
  const o=STAMP[s];if(!o)return '';
- const id='st'+key+d.replace(/-/g,''),rot=((+d.slice(8)*37+(+d.slice(5,7))*11)%27)-13;
- return `<svg class="stamp ${pop?'pop':''}" viewBox="0 0 100 100" style="--rot:${rot}deg" role="img" aria-label="${o.m}">
- <defs><path id="${id}t" d="M11,50 a39,39 0 1,1 78,0"/><path id="${id}b" d="M5.5,50 a44.5,44.5 0 1,0 89,0"/></defs>
- <g filter="url(#inkF)" fill="${o.c}">
-  <circle cx="50" cy="50" r="47" fill="none" stroke="${o.c}" stroke-width="3.4"/>
-  <circle cx="50" cy="50" r="36.5" fill="none" stroke="${o.c}" stroke-width="1.5"/>
-  <text font-size="8.6" font-weight="800" letter-spacing="1.4" font-family="Arial,sans-serif"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${o.t}</textPath></text>
-  <text font-size="8" font-weight="700" letter-spacing="1.6" font-family="Arial,sans-serif"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${d.slice(2).replace(/-/g,'.')}</textPath></text>
-  <text x="50" y="51" font-size="24" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans KR',sans-serif" letter-spacing="-.5">${o.m}</text>
-  <text x="18.5" y="51" font-size="8" text-anchor="middle" dominant-baseline="central">★</text>
-  <text x="81.5" y="51" font-size="8" text-anchor="middle" dominant-baseline="central">★</text>
+ const rot=-13+((+d.slice(8)*7+(+d.slice(5,7))*3)%7);
+ return `<svg class="stamp ${pop?'pop':''}" viewBox="0 0 100 46" style="--rot:${rot}deg" role="img" aria-label="${o.m}">
+ <g filter="url(#${o.f})" fill="${o.c}">
+  <rect x="3" y="3" width="94" height="40" rx="7" ry="7" fill="none" stroke="${o.c}" stroke-width="4.2"/>
+  <text x="50" y="25" font-size="30" text-anchor="middle" dominant-baseline="central" font-family="'Black Han Sans','Noto Sans KR',sans-serif" font-weight="400" letter-spacing="3">${o.m}</text>
  </g></svg>`;
 }
 function renderCal(){
