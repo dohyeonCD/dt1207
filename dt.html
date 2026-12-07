@@ -256,21 +256,13 @@ label.f{display:block;font-size:12.5px;color:var(--mut);font-weight:500;margin-b
 <script>
 'use strict';
 /* ===== Firebase 설정 (배포용) — 다이어트 전용 Firebase 프로젝트의 firebaseConfig 값을 그대로 붙여 넣기 ===== */
-const firebaseConfig = {
-  apiKey: "AIzaSyBJmRsXr1s64W9x8stTuUyS4IldrAm4_WE",
+const BAKED_CFG = {
+  apiKey: "AIzaSyBJmRsXr1s64W9x8stTuUyS4IldrAm4_WE",
   authDomain: "diet-1207.firebaseapp.com",
   projectId: "diet-1207",
   storageBucket: "diet-1207.firebasestorage.app",
   messagingSenderId: "616033771047",
   appId: "1:616033771047:web:a7bf00ebee5524cadfb802"
-};
-const BAKED_CFG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
 };
 const SYNC_COL = 'diet_sync';
 const LS_KEY = 'diet_v1';
